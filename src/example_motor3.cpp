@@ -1,6 +1,6 @@
-#include <LiquidCrystal_I2C.h>
+// #include <LiquidCrystal_I2C.h>
 #include <Arduino.h>
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+// LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 #define R_EN 7
 #define L_EN 8
@@ -15,21 +15,21 @@ float normalizar(int valor, int maximo) {
   return constrain(n, 0.0, 1.0);
 }
 
-void mostrar(int rpm) {
-  lcd.setCursor(0, 0);
-  lcd.print("RPM: ");
-  lcd.print(rpm);
-  lcd.print("    ");
+// void mostrar(int rpm) {
+//   lcd.setCursor(0, 0);
+//   lcd.print("RPM: ");
+//   lcd.print(rpm);
+//   lcd.print("    ");
 
-  lcd.setCursor(0, 1);
-  lcd.print("Seconds: ");
-  lcd.print(millis() / 1000);
-  lcd.print("    ");
-}
+//   lcd.setCursor(0, 1);
+//   lcd.print("Seconds: ");
+//   lcd.print(millis() / 1000);
+//   lcd.print("    ");
+// }
 
 void setup() {
-  lcd.init();
-  lcd.backlight();
+  // lcd.init();
+  // lcd.backlight();
 
   pinMode(R_EN, OUTPUT);
   pinMode(L_EN, OUTPUT);
@@ -50,14 +50,14 @@ void loop() {
   digitalWrite(L_EN, HIGH);   // no BTS7960 ambos ENs costumam ficar HIGH
   analogWrite(R_PWM, PWM);
   analogWrite(L_PWM, 0);
-  mostrar(rpmEstimado);
+  // mostrar(rpmEstimado);
   delay(1000);
 
   // Parado
   analogWrite(R_PWM, 0);
   analogWrite(L_PWM, 0);
-  digitalWrite(R_EN, LOW);
-  digitalWrite(L_EN, LOW);
-  mostrar(0);
+  digitalWrite(R_EN, HIGH);
+  digitalWrite(L_EN, HIGH);
+  // mostrar(0);
   delay(1000);
 }
